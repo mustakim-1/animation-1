@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sulphuric Bence - Blog</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cyan-bright: #00FFFF;
+            --cyan-medium: #00D1D1;
+            --background-dark: #0D0D0D;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 9999;
+            background: var(--background-dark);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .splash-bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200vmin;
+            height: 200vmin;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.08), transparent 60%);
+            animation: pulseGlow 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            from {
+                transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1.2) rotate(60deg);
+            }
+        }
+        
+        .logo-container {
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(5rem, 22vw, 10rem);
+            font-weight: 700;
+            text-anchor: middle;
+            text-transform: uppercase;
+            animation: revealAndSettle 2.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        
+        .text-sulphuric {
+            fill: rgb(224, 253, 255);
+        }
+        
+        .text-bence {
+            fill: url(#cyan-gradient);
+            animation-delay: 0.4s;
+        }
+
+        @keyframes revealAndSettle {
+            0% {
+                opacity: 0;
+                filter: url(#gooey-effect) blur(15px);
+                transform: translateY(2em);
+                letter-spacing: -1em;
+            }
+            60% {
+                opacity: 1;
+                filter: url(#gooey-effect) blur(3px);
+                transform: translateY(0);
+                letter-spacing: 0.2em;
+            }
+            100% {
+                filter: url(#gooey-effect) blur(0);
+                transform: translateY(0);
+                letter-spacing: 0.1em;
+            }
+        }
+        
+        .loading-bar-container {
+            position: absolute;
+            bottom: 20vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--cyan-bright);
+            border-radius: 4px;
+            box-shadow: 0 0 15px var(--cyan-bright);
+            animation: fillUp 3.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
+
+        @keyframes fillUp {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .main-content {
+            padding: 40px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="splash-screen">
+        <div class="splash-bg-glow"></div>
+
+        <div class="logo-container">
+            <svg viewBox="0 0 1000 300">
+                <defs>
+                    <filter id="gooey-effect">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -9" result="gooey" />
+                        <feBlend in="SourceGraphic" in2="gooey" />
+                    </filter>
+                    
+                    <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color: var(--cyan-bright);" />
+                        <stop offset="100%" style="stop-color: var(--cyan-medium);" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- === CHANGED THESE TWO LINES === -->
+                <text class="logo-text text-sulphuric" x="50%" y="40%">Sulphuric</text>
+                <text class="logo-text text-bence" x="50%" y="90%">Bence</text>
+            </svg>
+        </div>
+
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const splashScreen = document.querySelector('.splash-screen');
+            const animationEndTime = 3800;
+
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+            }, animationEndTime);
+        });
+    </script>
+
+</body>
+</html>
